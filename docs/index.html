@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stay Up: keep a sleepwalker on his feet</title>
+<meta name="description" content="A sleepwalker driven by an animation and by physics at once. One slider sets how hard his muscles follow the dream.">
+<meta name="theme-color" content="#17324a">
+<meta property="og:title" content="Stay Up">
+<meta property="og:description" content="Keep a sleepwalker on his feet, or don't.">
+<meta property="og:image" content="https://ishu-dev.github.io/stay-up/cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 26C6 10 16 2 28 8c-6 0-7 5-6 18z' fill='%23c94f3a'/><circle cx='27' cy='10' r='4' fill='%23f6e7c1'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="A sleepwalker in striped pyjamas walking on a flying bed"></canvas>
+<header>
+  <h1>Stay Up</h1>
+  <p id="state" role="status">Asleep, walking</p>
+</header>
+<dl id="score">
+  <div><dt>On his feet</dt><dd id="time">0 s</dd></div>
+  <div><dt>Falls</dt><dd id="falls">0</dd></div>
+</dl>
+<p id="hint">Tap him to shove. Drag a hand or foot to yank it. Drag anywhere else to tip the bed.</p>
+<section id="desk">
+  <div class="rope">
+    <div class="ropehead"><label for="muscle">Muscle</label><output id="percent" for="muscle">80%</output><span id="means"></span></div>
+    <div class="ropebox">
+      <svg id="cord" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path id="cordback"/><path id="cordline"/></svg>
+      <input id="muscle" type="range" min="0" max="100" value="80">
+    </div>
+    <div class="ends"><span>limp ragdoll</span><span>stiff animation</span></div>
+  </div>
+  <div class="buttons">
+    <button id="pillow">Throw pillow</button>
+    <button id="clock">Throw clock</button>
+    <button id="dream" aria-pressed="true">Dream shown</button>
+  </div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
